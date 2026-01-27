@@ -51,113 +51,82 @@ graph TB
 ```
 
 ```mermaid
-import React from 'react';
+graph LR
+    subgraph Discovery["🔍 DISCOVERY"]
+        D1["Identify problem/opportunity<br/><b>PM</b>"]
+        D2["Conduct user interviews<br/><b>PM + Design</b>"]
+        D3["Market & competitor research<br/><b>PM</b>"]
+        D4["Assess technical feasibility<br/><b>Engineering</b>"]
+        D5["Define success metrics<br/><b>PM</b>"]
+    end
 
-const ProductLifecycleChart = () => {
-  const phases = [
-    {
-      name: 'Discovery',
-      steps: ['Identify problem', 'Market research', 'Define metrics'],
-      pm: 'Lead research & validation',
-      design: 'User research support',
-      eng: 'Technical feasibility'
-    },
-    {
-      name: 'Strategy',
-      steps: ['Product vision', 'Prioritize opportunities', 'Business case'],
-      pm: 'Define vision & roadmap',
-      design: 'Design complexity assessment',
-      eng: 'Effort estimation'
-    },
-    {
-      name: 'Planning',
-      steps: ['Write PRD', 'Design exploration', 'Technical planning', 'Sprint planning'],
-      pm: 'Create PRD & plan sprints',
-      design: 'Wireframes & user flows',
-      eng: 'System architecture'
-    },
-    {
-      name: 'Design',
-      steps: ['User flows', 'Wireframing', 'Prototyping', 'High-fidelity design'],
-      pm: 'Review & validate',
-      design: 'Create all design assets',
-      eng: 'Review for feasibility'
-    },
-    {
-      name: 'Development',
-      steps: ['Sprint execution', 'QA', 'Integration testing', 'Demos'],
-      pm: 'Facilitate & remove blockers',
-      design: 'Design QA',
-      eng: 'Build & test features'
-    },
-    {
-      name: 'Launch',
-      steps: ['Pre-launch prep', 'Deployment', 'Communications', 'Monitor'],
-      pm: 'Coordinate launch',
-      design: 'Marketing materials',
-      eng: 'Deploy & monitor'
-    },
-    {
-      name: 'Post-Launch',
-      steps: ['Performance analysis', 'User feedback', 'Iteration planning'],
-      pm: 'Analyze & prioritize',
-      design: 'Design iterations',
-      eng: 'Optimize & refactor'
-    },
-    {
-      name: 'Sunset',
-      steps: ['Deprecation planning', 'User communication', 'Decommissioning'],
-      pm: 'Plan & communicate',
-      design: 'Migration UX',
-      eng: 'Remove & archive'
-    }
-  ];
+    subgraph Strategy["🎯 STRATEGY"]
+        S1["Develop product vision<br/><b>PM</b>"]
+        S2["Create product roadmap<br/><b>PM</b>"]
+        S3["Prioritize features<br/><b>PM</b>"]
+        S4["Estimate design effort<br/><b>Design</b>"]
+        S5["Estimate engineering effort<br/><b>Engineering</b>"]
+        S6["Create business case<br/><b>PM</b>"]
+    end
 
-  return (
-    <div className="w-full max-w-6xl mx-auto p-6 bg-white">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-1">Product Lifecycle</h1>
-        <p className="text-sm text-gray-600">KadaKareer Product Development Framework</p>
-      </div>
+    subgraph Planning["📋 PLANNING"]
+        P1["Write PRD<br/><b>PM</b>"]
+        P2["Create user flows<br/><b>Design</b>"]
+        P3["Create wireframes<br/><b>Design</b>"]
+        P4["Design system architecture<br/><b>Engineering</b>"]
+        P5["Plan sprints<br/><b>PM</b>"]
+        P6["Define acceptance criteria<br/><b>PM</b>"]
+    end
 
-      <div className="space-y-6">
-        {phases.map((phase, index) => (
-          <div key={index} className="border border-gray-200 rounded p-4">
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-gray-900 text-white rounded flex items-center justify-center font-bold text-sm">
-                {index + 1}
-              </div>
-              
-              <div className="flex-1">
-                <h2 className="text-lg font-bold text-gray-900 mb-3">{phase.name}</h2>
-                
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Steps</p>
-                  <p className="text-sm text-gray-700">{phase.steps.join(' • ')}</p>
-                </div>
+    subgraph Design["🎨 DESIGN"]
+        DE1["Create prototypes<br/><b>Design</b>"]
+        DE2["Conduct usability testing<br/><b>Design</b>"]
+        DE3["Create high-fidelity designs<br/><b>Design</b>"]
+        DE4["Review designs for feasibility<br/><b>Engineering</b>"]
+        DE5["Validate against requirements<br/><b>PM</b>"]
+        DE6["Prepare design handoff<br/><b>Design</b>"]
+    end
 
-                <div className="grid grid-cols-3 gap-3 text-sm">
-                  <div>
-                    <p className="font-semibold text-gray-900 mb-1">PM</p>
-                    <p className="text-gray-600">{phase.pm}</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900 mb-1">Design</p>
-                    <p className="text-gray-600">{phase.design}</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900 mb-1">Engineering</p>
-                    <p className="text-gray-600">{phase.eng}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
+    subgraph Development["💻 DEVELOPMENT"]
+        DV1["Build features<br/><b>Engineering</b>"]
+        DV2["Conduct code reviews<br/><b>Engineering</b>"]
+        DV3["Write tests<br/><b>Engineering</b>"]
+        DV4["Design QA<br/><b>Design</b>"]
+        DV5["Test against acceptance criteria<br/><b>PM</b>"]
+        DV6["Demo to stakeholders<br/><b>PM + Engineering</b>"]
+    end
 
-export default ProductLifecycleChart;
+    subgraph Launch["🚀 LAUNCH"]
+        L1["Coordinate launch plan<br/><b>PM</b>"]
+        L2["Create marketing materials<br/><b>Design</b>"]
+        L3["Deploy to production<br/><b>Engineering</b>"]
+        L4["Monitor system performance<br/><b>Engineering</b>"]
+        L5["Announce to students<br/><b>PM</b>"]
+        L6["Track launch metrics<br/><b>PM</b>"]
+    end
+
+    subgraph PostLaunch["📈 POST-LAUNCH"]
+        PL1["Analyze product metrics<br/><b>PM</b>"]
+        PL2["Gather user feedback<br/><b>PM</b>"]
+        PL3["Monitor design metrics<br/><b>Design</b>"]
+        PL4["Monitor technical performance<br/><b>Engineering</b>"]
+        PL5["Plan iterations<br/><b>PM</b>"]
+        PL6["Continuous improvement<br/><b>All Teams</b>"]
+    end
+
+    Discovery --> Strategy
+    Strategy --> Planning
+    Planning --> Design
+    Design --> Development
+    Development --> Launch
+    Launch --> PostLaunch
+    PostLaunch -.-> Discovery
+
+    style Discovery fill:#e9d5ff
+    style Strategy fill:#dbeafe
+    style Planning fill:#cffafe
+    style Design fill:#fce7f3
+    style Development fill:#dcfce7
+    style Launch fill:#fed7aa
+    style PostLaunch fill:#fef3c7
 ```
