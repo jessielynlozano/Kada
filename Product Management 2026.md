@@ -51,7 +51,7 @@ graph TB
 ```
 
 ```mermaid
-graph LR
+graph TB
     subgraph Discovery["🔍 DISCOVERY"]
         D1["Identify problem/opportunity<br/><b>PM</b>"]
         D2["Conduct user interviews<br/><b>PM + Design</b>"]
